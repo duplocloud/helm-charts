@@ -28,7 +28,7 @@ grafanaUI:
   enabled: true
   replicas: 1
   image: "duplocloud/otel-dashboards"
-  imageTag: "13.0.2-v5"
+  imageTag: "13.4.1-v1"
   resources:
     limits:
       cpu: "300m"

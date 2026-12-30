@@ -20,6 +20,7 @@ This Helm chart deploys the Duplo OpenTelemetry stack, including Grafana UI, syn
 | `global.automationWebhookUrl`| Automation webhook URL                       | `http://duplo-automation:5000/alertmanager/webhook` |
 | `global.cloud`               | Cloud provider (e.g., aws, gcp)              | `""`                                                |
 | `global.duploReleaseBranch`  | Duplo release branch                         | `main`                                              |
+| `global.tolerations`         | Fallback tolerations for all pods except the Blackbox Exporter subchart | `dedicated=duplo-observability:NoSchedule` |
 
 
 ## Grafana UI Configuration
@@ -393,6 +394,7 @@ The `blackboxexporter` section controls the Blackbox Exporter subchart. The subc
 | `blackboxexporter.enabled`                             | Enable or disable Blackbox Exporter         | `false`       |
 | `blackboxexporter.config.modules`                      | Probe modules configuration                 | See below     |
 | `blackboxexporter.serviceMonitor.selfMonitor.enabled`  | Enable ServiceMonitor for the exporter itself | `false`     |
+| `blackboxexporter.tolerations`                         | Pod tolerations. Set separately because the subchart does not read `global.tolerations` | `dedicated=duplo-observability:NoSchedule` |
 
 ### Probe Modules
 

@@ -21,7 +21,13 @@ global:
   duploReleaseBranch: "main"
   serviceAccountName: "" # Fallback service account for all pods — overridden by per-component serviceAccountName; defaults to <namespace>-edit-user when empty
   nodeSelector: {}       # Fallback nodeSelector for all pods — overridden by per-component nodeSelector
-  tolerations: []        # Fallback tolerations for all pods — overridden by per-component tolerations
+  # Fallback tolerations for all pods — overridden by per-component tolerations.
+  # Matches the taint that reserves observability nodes for this stack; no effect on untainted nodes.
+  tolerations:
+    - key: dedicated
+      operator: Equal
+      value: duplo-observability
+      effect: NoSchedule
 
 # Grafana UI settings
 grafanaUI:
@@ -250,6 +256,12 @@ blackboxexporter:
   fullnameOverride: aos-blackbox-exporter
   nodeSelector:
     allocationtags: duplo-observability
+  # Subchart: does not read global.tolerations, so it must be set here too
+  tolerations:
+    - key: dedicated
+      operator: Equal
+      value: duplo-observability
+      effect: NoSchedule
   config:
     modules:
       http_2xx:
